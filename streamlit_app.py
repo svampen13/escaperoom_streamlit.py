@@ -126,6 +126,34 @@ st.markdown("""
         margin-top: 20px;
         white-space: pre-wrap;
     }
+    .briefing-card {
+        background-color: #1e293b;
+        border: 2px solid #f59e0b;
+        border-left: 8px solid #f59e0b;
+        padding: 24px;
+        border-radius: 10px;
+        margin-top: 15px;
+        margin-bottom: 20px;
+        color: #f8fafc;
+        font-size: 18px;
+        line-height: 1.6;
+    }
+    .briefing-title {
+        color: #fbbf24;
+        font-size: 24px;
+        font-weight: 800;
+        margin-bottom: 12px;
+        letter-spacing: 0.5px;
+    }
+    .briefing-warning {
+        background-color: rgba(245, 158, 11, 0.12);
+        border-left: 4px solid #fbbf24;
+        padding: 12px 15px;
+        border-radius: 4px;
+        color: #fde68a;
+        margin-top: 15px;
+        font-size: 16px;
+    }
     .hint-card {
         background-color: #334155;
         border-left: 6px solid #facc15;
@@ -368,6 +396,14 @@ THEMES = {
         "stages": [
             {
                 "title": "ETAPP 1: Det dolda spåret",
+                "briefing_title": "🛑 UPPDRAGSBRIEFING: ETAPP 1",
+                "briefing_steps": [
+                    "Öppna <b>utredningsväskan</b> och ta fram <b>Kuvert 1</b> (Brottsplatskartan och skostorlekstabellen).",
+                    "Lägg fram materialet och <b>personalkorten</b> på bordet framför er.",
+                    "Se till att hela utredningsteamet är samlat innan ni låser upp kodfältet."
+                ],
+                "briefing_checkbox": "Vi har tagit fram Kuvert 1 och sitter redo vid bordet",
+                "briefing_btn": "🔓 LÅS UPP KODFÄLTET OCH STARTA ETAPP 1 →",
                 "prompt": "Kartan i Kuvert 1 döljer en hemlighet. Använd utredningsverktygen för att avslöja var ledtråden är gömd.\n\nJämför fyndet du hittar på platsen med tabellen i kuvertet för att få fram rätt tal:",
                 "code": "42",
                 "summary": "Skostorlek 42 bekräftad.",
@@ -377,6 +413,14 @@ THEMES = {
             },
             {
                 "title": "ETAPP 2: Vittnesförhör & Alibin",
+                "briefing_title": "🛑 UPPDRAGSBRIEFING: ETAPP 2",
+                "briefing_steps": [
+                    "Skicka en agent till <b>BOKHYLLAN</b> i klassrummet.",
+                    "Hämta <b>Kuvert 2</b> (Vittnesförhör & Alibin).",
+                    "Ta fram förhörsprotokollet ur kuvertet och samla gruppen vid bordet."
+                ],
+                "briefing_checkbox": "Vi har hämtat Kuvert 2 och sitter redo vid bordet",
+                "briefing_btn": "🔓 LÅS UPP KODFÄLTET OCH STARTA ETAPP 2 →",
                 "prompt": "Granska vittnesmålen i Kuvert 2. Hitta klockslaget då brottet begicks (4 siffror):",
                 "code": "1500",
                 "summary": "Tidpunkt för brottet bekräftad till kl. 15:00.",
@@ -386,6 +430,14 @@ THEMES = {
             },
             {
                 "title": "ETAPP 3: Handstil & Dominans",
+                "briefing_title": "🛑 UPPDRAGSBRIEFING: ETAPP 3",
+                "briefing_steps": [
+                    "Skicka en agent till <b>LÄRARBORDET</b> (titta under bordet).",
+                    "Hämta <b>Kuvert 3</b> (Den tekniska bevisanalysen).",
+                    "Ta fram rapporten ur kuvertet och samla gruppen vid bordet."
+                ],
+                "briefing_checkbox": "Vi har hämtat Kuvert 3 och sitter redo vid bordet",
+                "briefing_btn": "🔓 LÅS UPP KODFÄLTET OCH STARTA ETAPP 3 →",
                 "prompt": "Granska den tekniska bevisanalysen i Kuvert 3. När ni undersöker rapporten framträder kriminallaboratoriets slutsats.\n\nMata in koden du får fram:",
                 "code": "HÖGER",
                 "summary": "Förövaren bekräftad HÖGERHÄNT.",
@@ -395,6 +447,14 @@ THEMES = {
             },
             {
                 "title": "ETAPP 4: Slutgiltigt Chiffer & Utpekande",
+                "briefing_title": "🛑 UPPDRAGSBRIEFING: ETAPP 4",
+                "briefing_steps": [
+                    "Skicka en agent till <b>SKÅPET LÄNGST BAK</b> i klassrummet.",
+                    "Hämta <b>Kuvert 4</b> (Loggboken och hålmallen).",
+                    "Lägg fram materialet tillsammans med de kvarvarande personalkorten."
+                ],
+                "briefing_checkbox": "Vi har hämtat Kuvert 4 och sitter redo vid bordet",
+                "briefing_btn": "🔓 LÅS UPP KODFÄLTET OCH STARTA ETAPP 4 →",
                 "prompt": "Använd chiffermallen ur utredningsväskan över loggboken i Kuvert 4. Mata in koden ni får fram:",
                 "code": "ELICE",
                 "summary": "Den skyldige identifierad: ELICE (ID-728461).",
@@ -460,6 +520,8 @@ if "show_hint" not in st.session_state:
     st.session_state.show_hint = False
 if "stage_cleared" not in st.session_state:
     st.session_state.stage_cleared = False
+if "stage_briefed" not in st.session_state:
+    st.session_state.stage_briefed = False
 if "timer_minutes" not in st.session_state:
     st.session_state.timer_minutes = 0
 if "start_time" not in st.session_state:
@@ -479,6 +541,7 @@ if st.sidebar.button("Nollställ / Huvudmeny"):
     st.session_state.game_started = False
     st.session_state.current_stage = 0
     st.session_state.stage_cleared = False
+    st.session_state.stage_briefed = False
     st.session_state.show_hint = False
     st.session_state.solved_log = []
     st.rerun()
@@ -545,6 +608,7 @@ if not st.session_state.game_started:
             st.session_state.game_started = True
             st.session_state.current_stage = 0
             st.session_state.stage_cleared = False
+            st.session_state.stage_briefed = False
             st.session_state.show_hint = False
             st.session_state.solved_log = []
             st.session_state.start_time = time.time()
@@ -584,15 +648,46 @@ else:
             st.session_state.game_started = False
             st.session_state.current_stage = 0
             st.session_state.stage_cleared = False
+            st.session_state.stage_briefed = False
             st.session_state.solved_log = []
             st.rerun()
     else:
         stage = stages[st.session_state.current_stage]
         
-        st.markdown(f"## {stage['title']}")
-        st.markdown(f"#### {stage['prompt']}")
-        
-        if not st.session_state.stage_cleared:
+        if not st.session_state.stage_briefed:
+            steps_html = "".join([f"<li style='margin-bottom: 8px;'>{step}</li>" for step in stage["briefing_steps"]])
+            briefing_html = f"""
+            <div class='briefing-card'>
+                <div class='briefing-title'>{stage['briefing_title']}</div>
+                <div style='font-weight: 700; color: #38bdf8; margin-bottom: 10px;'>📍 ERT NÄSTA STEG I KLASSRUMMET:</div>
+                <ol style='margin-left: 20px; margin-bottom: 15px;'>
+                    {steps_html}
+                </ol>
+                <div class='briefing-warning'>
+                    ⚠️ <b>INSTRUKTION:</b> Lås inte upp kodfältet förrän hela utredningsteamet samlats vid bordet med rätt kuvert och är redo att börja!
+                </div>
+            </div>
+            """
+            st.markdown(briefing_html, unsafe_allow_html=True)
+            
+            ready_chk = st.checkbox(
+                stage["briefing_checkbox"],
+                key=f"briefing_chk_{st.session_state.current_stage}"
+            )
+            st.write("")
+            if st.button(
+                stage["briefing_btn"],
+                type="primary",
+                disabled=not ready_chk,
+                use_container_width=True,
+                key=f"briefing_btn_{st.session_state.current_stage}"
+            ):
+                st.session_state.stage_briefed = True
+                st.session_state.stage_start_time = time.time()
+                st.rerun()
+        elif not st.session_state.stage_cleared:
+            st.markdown(f"## {stage['title']}")
+            st.markdown(f"#### {stage['prompt']}")
             col1, col2 = st.columns([1.5, 1], gap="medium")
             with col1:
                 with st.form(key=f"stage_form_{st.session_state.current_stage}", clear_on_submit=False):
@@ -648,9 +743,11 @@ else:
             if st.session_state.current_stage == len(stages) - 1:
                 st.session_state.current_stage += 1
                 st.session_state.stage_cleared = False
+                st.session_state.stage_briefed = False
                 st.session_state.show_hint = False
                 st.rerun()
 
+            st.markdown(f"## {stage['title']}")
             st.markdown(f"<div class='success-card'>{stage['success_msg']}</div>", unsafe_allow_html=True)
             
             st.write("")
@@ -658,9 +755,8 @@ else:
             if st.button(f"{stage['next_btn']}", type="primary", use_container_width=True, key=next_key):
                 st.session_state.current_stage += 1
                 st.session_state.stage_cleared = False
+                st.session_state.stage_briefed = False
                 st.session_state.show_hint = False
                 st.session_state.stage_start_time = time.time()
                 st.rerun()
-                st.session_state.show_hint = False
-                st.session_state.stage_start_time = time.time()
                 st.rerun()
